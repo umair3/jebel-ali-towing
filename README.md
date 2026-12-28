@@ -19,7 +19,9 @@ npm run dev
 Set `SITE_URL` to your owned HTTPS origin and `PUBLIC_PHONE` / `PUBLIC_WHATSAPP`
 to your real dispatch numbers (`+971` followed by 8 or 9 digits, no spaces).
 These values are public, not secrets. The WhatsApp number must have an active
-WhatsApp account. A production build refuses missing/invalid contact details.
+WhatsApp account. Set `DISPATCH_24_7_CONFIRMED=true` only after verifying
+round-the-clock dispatch. A production build refuses missing/invalid contact
+details or unconfirmed 24/7 availability.
 
 ```sh
 npm run build

@@ -18,6 +18,9 @@ if (process.argv.includes('build') && !preview) {
   if (!site || !phonePattern.test(env.PUBLIC_PHONE || '') || !phonePattern.test(env.PUBLIC_WHATSAPP || '')) {
     throw new Error('Set SITE_URL, PUBLIC_PHONE and PUBLIC_WHATSAPP before publishing. Use PREVIEW_SITE=true only for a non-indexable preview.');
   }
+  if (env.DISPATCH_24_7_CONFIRMED !== 'true') {
+    throw new Error('Confirm round-the-clock dispatch by setting DISPATCH_24_7_CONFIRMED=true before publishing the 24/7 site.');
+  }
 }
 
 export default defineConfig({ site, output: 'static', trailingSlash: 'always' });
