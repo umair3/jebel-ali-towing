@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactActions from '../components/ContactActions.astro';
+import HelpSteps from '../components/HelpSteps.astro';
+import { business, areas, services } from '../data/business.js';
+---
+<Layout title="24/7 Towing & Vehicle Recovery in Jebel Ali, Dubai" description="Need towing near Jebel Ali? Call for flatbed towing, jump-starts, tire changes and recovery in JAFZA, Al Furjan, E11 and E311. Send your WhatsApp pin.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="availability"><span></span> 24/7 TOWING & ROADSIDE ENQUIRIES</p>
+        <h1>24/7 Towing &amp; Vehicle Recovery in <em>Jebel Ali, Dubai</em></h1>
+        <p class="hero-description">Breakdown? Flat tire? Car won’t start? Call for recovery near you and send your location. Dispatch confirms the right help for your vehicle.</p>
+        <ContactActions placement="hero" />
+        <p class="arrival">{business.responseTime ? `Typical arrival: ${business.responseTime}. Traffic, access and availability may affect timing.` : 'Call for the current arrival estimate at your exact location.'}</p>
+        <div class="hero-tags"><span>Cars & SUVs</span><span>Luxury & low-clearance</span><span>Vans & trucks*</span><span>Sand recovery*</span></div>
+        <p class="small-print">*Equipment suitability and availability confirmed before dispatch.</p>
+      </div>
+      <div class="hero-visual">
+        <img src="/recovery-truck.svg" alt="Illustration of a flatbed recovery truck carrying a car" width="640" height="440" fetchpriority="high" />
+        <div class="dispatch-card"><span class="eyebrow">LOCAL ROADS. LOCAL HELP.</span><strong>Jebel Ali · JAFZA · E11 · E311</strong><span>Share your pin for pickup coordination</span></div>
+        <span class="illustration-label">Recovery truck illustration</span>
+      </div>
+    </div>
+  </section>
+  <div class="proof-strip"><div class="container"><span>24/7 recovery enquiries</span><span>Quote before dispatch</span><span>WhatsApp pin sharing</span><span>Vehicle-specific equipment</span></div></div>
+  <section id="services" class="section container">
+    <div class="section-heading"><p class="eyebrow">THE RIGHT HELP FOR YOUR VEHICLE</p><h2>Roadside problem? Start here.</h2><p>Tell dispatch your vehicle model and condition. We’ll confirm a suitable recovery option before you book.</p></div>
+    <div class="service-grid">{services.map((service, index) => <a class="service-card" href={`/services/${service.slug}/`}><span class="service-icon" aria-hidden="true">{['↗', '↔', 'ϟ', '◉', '⌑', '⤴', '⚑', '▤'][index]}</span><h3>{service.name}</h3><p>{service.description}</p><span class="card-link">View service <span aria-hidden="true">↗</span></span></a>)}</div>
+  </section>
+  <section class="coverage-section" id="coverage"><div class="container coverage-grid">
+    <div><p class="eyebrow">JEBEL ALI & NEARBY CORRIDORS</p><h2>Help around the next exit.</h2><p>From residential parking to industrial yards, share your exact location so dispatch can confirm access and pickup.</p><p>Need transport elsewhere in the UAE? Call with your destination to confirm route coverage and the full quote.</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Jebel+Ali+Dubai" target="_blank" rel="noopener noreferrer">Open Jebel Ali area map ↗</a><details class="map-details"><summary>View Jebel Ali map</summary><iframe title="Map of Jebel Ali, Dubai service area, not a business address" src="https://maps.google.com/maps?q=Jebel%20Ali%20Dubai&amp;output=embed" width="600" height="320" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe><p>This area map is not a storefront or a guaranteed coverage boundary. Google receives connection data when it loads; see <a href="/privacy/">Privacy</a>.</p></details></div>
+    <div class="area-list">{areas.map(area => <a href={`/areas/${area.slug}/`}><span>{area.name}</span><span aria-hidden="true">↗</span></a>)}</div>
+  </div></section>
+  <HelpSteps />
+  <section class="section container trust-section"><div><p class="eyebrow">CLEAR DETAILS. NO GUESSWORK.</p><h2>Know what you’re booking.</h2><p>No one needs a surprise bill after a breakdown. Confirm your arrival estimate and an itemised quote before agreeing to dispatch.</p></div><div class="trust-points"><h3>Ask for the complete price</h3><p>Check whether loading / hook fees, mileage, tolls, waiting, after-hours service or special recovery add to the quote.</p><h3>Match the truck to the vehicle</h3><p>Flag low clearance, AWD, vehicle weight, locked wheels and parking height restrictions.</p><h3>Confirm the destination</h3><p>Share your garage or drop-off pin and agree the route before transport.</p></div></section>
+  {business.photos.length > 0 && <section class="section container"><h2>Our recovery vehicles in Dubai</h2><div class="photo-grid">{business.photos.map(photo => <img src={photo.src} alt={photo.alt} width="640" height="440" loading="lazy" />)}</div></section>}
+  {business.reviews.length > 0 && <section class="section container"><h2>From our customers</h2><div class="steps">{business.reviews.map(review => <blockquote><p>{review.text}</p><cite>{review.author}</cite>{review.url && <p><a href={review.url} rel="noopener noreferrer">Read original review</a></p>}</blockquote>)}</div></section>}
+  <section class="section container faq"><p class="eyebrow">QUICK ANSWERS</p><h2>Before you call</h2>
+    <details><summary>How quickly can a recovery truck reach me?</summary><p>Call for the current estimate based on your pin, traffic, available equipment and site access. Arrival times are estimates, not guarantees.</p></details>
+    <details><summary>Can you recover a car inside JAFZA?</summary><p>Share your gate and entry requirements. Dispatch must confirm access approval and suitable equipment before arranging recovery.</p></details>
+    <details><summary>Can you tow a luxury car, SUV or commercial vehicle?</summary><p>Give dispatch the model, weight and clearance. Ask for flatbed suitability for luxury cars or AWD vehicles. Vans, trucks and off-road recoveries require equipment confirmation.</p></details>
+    <details><summary>What does towing cost?</summary><p>The quote depends on pickup, destination, vehicle condition and recovery equipment. Confirm the complete price, including any loading, distance, toll or access charges, before booking.</p></details>
+  </section>
+</Layout>

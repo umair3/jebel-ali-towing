@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactActions from '../../components/ContactActions.astro';
+import HelpSteps from '../../components/HelpSteps.astro';
+import { areas, services, business } from '../../data/business.js';
+export function getStaticPaths() {
+  return [
+    ...areas.map(item => ({ params: { category: 'areas', slug: item.slug }, props: { item, isArea: true } })),
+    ...services.map(item => ({ params: { category: 'services', slug: item.slug }, props: { item, isArea: false } })),
+  ];
+}
+const { item, isArea } = Astro.props;
+const heading = isArea ? `24/7 Towing & Recovery in ${item.name}` : `${item.name} in Jebel Ali, Dubai`;
+const related = isArea ? services : areas;
+---
+<Layout title={`${heading} | Jebel Ali Towing`} description={`${item.description} Call Jebel Ali Towing or send your WhatsApp location pin. Confirm availability, arrival and pricing before dispatch.`}>
+  <section class="hero local-hero"><div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href={isArea ? '/#coverage' : '/#services'}>{isArea ? 'Coverage' : 'Services'}</a><span aria-hidden="true"> / </span><span aria-current="page">{item.name}</span></nav>
+    <p class="availability"><span></span> 24/7 RECOVERY ENQUIRIES · DUBAI</p><h1>{heading}</h1><p class="hero-description">{item.description}</p><ContactActions placement="local-hero" /><p class="arrival">{business.responseTime ? `Typical arrival: ${business.responseTime}. Timing depends on traffic, access and equipment.` : 'Call for an arrival estimate and a complete quote for your location.'}</p>
+  </div></section>
+  <section class="section container local-details"><div><p class="eyebrow">WHAT DISPATCH NEEDS</p><h2>{isArea ? `Recovery around ${item.name}` : `Arranging ${item.name.toLowerCase()}`}</h2><p>{item.detail}</p></div><aside class="checklist"><h3>Have these details ready</h3><ul><li>WhatsApp pin and safe pickup point</li><li>Vehicle model, condition and clearance</li><li>Parking, gate or access restrictions</li><li>Destination and requested service</li></ul><p>Confirm the full price and estimated arrival before booking. Service acceptance depends on access and suitable equipment.</p></aside></section>
+  <HelpSteps />
+  <section class="section container"><p class="eyebrow">{isArea ? 'ROADSIDE SERVICES' : 'LOCAL COVERAGE'}</p><h2>{isArea ? `Help for vehicles in ${item.name}` : 'Find help at your location'}</h2><div class="related-links">{related.map(entry => <a href={`/${isArea ? 'services' : 'areas'}/${entry.slug}/`}>{entry.name} <span aria-hidden="true">↗</span></a>)}</div>
+  {isArea && <><h3>Nearby service areas</h3><div class="related-links">{areas.filter(area => area.slug !== item.slug).map(area => <a href={`/areas/${area.slug}/`}>{area.name} ↗</a>)}</div></>}
+  </section>
+</Layout>
