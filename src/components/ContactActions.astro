@@ -1,0 +1,18 @@
+---
+import { business } from '../data/business.js';
+const { placement = 'page' } = Astro.props;
+const message = "I'm stranded near Jebel Ali, Dubai and need recovery. I will send my location pin, vehicle model and issue.";
+const whatsappUrl = business.whatsapp ? `https://wa.me/${business.whatsapp.slice(1)}?text=${encodeURIComponent(message)}` : '';
+---
+<div class="contact-actions">
+  {business.phone ? (
+    <a class="button button-call" href={`tel:${business.phone}`} data-contact="call" data-placement={placement}>
+      <span aria-hidden="true">☎</span> Call now <span class="phone-number">{business.phone}</span>
+    </a>
+  ) : <span class="button button-call unavailable">Dispatch number not configured</span>}
+  {whatsappUrl ? (
+    <a class="button button-whatsapp" href={whatsappUrl} data-contact="whatsapp" data-placement={placement}>
+      <span aria-hidden="true">↗</span> WhatsApp location
+    </a>
+  ) : <span class="button button-whatsapp unavailable">WhatsApp not configured</span>}
+</div>
